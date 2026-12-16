@@ -15,9 +15,9 @@ A practical, engineer-oriented reference for designing **outdoor sheet metal enc
 
 ## 2. Quick Sheet Metal DFM Rules (±0.1 mm CNC Standard)
 
-* **Minimum Hole Diameter**: Keep laser-cut holes $\ge 1.0 	imes$ sheet thickness ($T$) for clean edges and easy tapping.
-* **Hole-to-Bend Distance**: Place cutouts at least $2.5T + R$ (where $R$ is inside bend radius) away from bend lines to prevent hole ovalization.
-* **Inside Bend Radius**: Standard air-bending inside radius is approximately $1.0T$ for steel/stainless and $1.0T	ext{–}1.5T$ for 5052 aluminum.
+* **Minimum Hole Diameter**: Keep laser-cut holes $\ge 1.0 	imes$ sheet thickness (T) for clean edges and easy tapping.
+* **Hole-to-Bend Distance**: Place cutouts at least 2.5T + R (where $R$ is inside bend radius) away from bend lines to prevent hole ovalization.
+* **Inside Bend Radius**: Standard air-bending inside radius is approximately 1.0T for steel/stainless and $1.0T	ext{–}1.5T$ for 5052 aluminum.
 * **Weatherproofing Details**: Add a 15°–30° sloped rain hood, folded door drip channel, continuous black EPDM door gasket, and downward-stamped louvers for outdoor housings.
 * **EMI & Grounding**: Mark bare-metal masking zones around grounding studs and door contact flanges on your 2D PDF drawing before outdoor UV powder coating.
 
