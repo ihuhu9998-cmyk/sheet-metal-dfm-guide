@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Sheet Metal Enclosure DFM &amp; Outdoor Material Selection Guide</title>
+  <meta name="description" content="Open engineering reference for outdoor sheet metal enclosure design: material selection (SGCC, 5052 Al, SUS304/316L), CNC laser &amp; bending DFM rules (±0.1 mm), and RFQ file checklist." />
+  <style>
+    :root { --bg:#f8fafc; --card:#ffffff; --ink:#0f172a; --muted:#475569; --line:#e2e8f0; --accent:#0f4c81; }
+    * { box-sizing:border-box; margin:0; padding:0; }
+    body { font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif; background:var(--bg); color:var(--ink); line-height:1.7; padding:36px 20px; }
+    .wrap { max-width:920px; margin:0 auto; background:var(--card); border:1px solid var(--line); border-radius:14px; padding:36px 40px; box-shadow:0 6px 24px rgba(15,23,42,0.05); }
+    h1 { font-size:1.95rem; margin-bottom:12px; line-height:1.25; }
+    h2 { font-size:1.3rem; margin:28px 0 12px; padding-bottom:6px; border-bottom:1px solid var(--line); }
+    p { color:var(--muted); margin-bottom:14px; }
+    ul, ol { margin:0 0 16px 22px; color:var(--muted); }
+    li { margin-bottom:8px; }
+    a { color:var(--accent); font-weight:600; text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .tbl-wrap { overflow-x:auto; margin:16px 0 22px; }
+    table { width:100%; border-collapse:collapse; font-size:0.93rem; }
+    th, td { border:1px solid var(--line); padding:10px 13px; text-align:left; vertical-align:top; }
+    th { background:#f1f5f9; color:var(--ink); }
+    .ref-box { background:#f1f5f9; border-left:4px solid var(--accent); padding:18px 20px; border-radius:6px; margin-top:24px; }
+    .ref-box ul { margin-bottom:0; margin-top:8px; }
+    @media (max-width:640px) { .wrap { padding:24px 18px; } h1 { font-size:1.55rem; } }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <h1>Sheet Metal Enclosure DFM &amp; Outdoor Material Selection Guide</h1>
+    <p>A concise open-access engineering reference for mechanical engineers designing outdoor electrical enclosures, ESS battery cabinets, EV charger pedestals, and custom stainless steel housings for CNC laser cutting and press brake bending.</p>
+
+    <h2>1. Outdoor Material Selection Matrix</h2>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>Material</th><th>Corrosion Resistance</th><th>Typical Gauge</th><th>Recommended Applications</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><strong>SPCC Cold-Rolled Steel</strong></td><td>Low (needs powder coat)</td><td>1.0 – 3.0 mm</td><td>Indoor industrial cabinets, kiosks, server racks</td></tr>
+          <tr><td><strong>SGCC / DX51D Galvanized</strong></td><td>Medium–High (with UV coat)</td><td>1.2 – 3.0 mm</td><td>Outdoor ESS cabinets, EV charger pedestals, utility boxes</td></tr>
+          <tr><td><strong>5052-H32 Aluminum</strong></td><td>High (lightweight)</td><td>1.5 – 3.0 mm</td><td>Solar inverter housings, pole-mount boxes, overland cases</td></tr>
+          <tr><td><strong>SUS304 Stainless Steel</strong></td><td>Very High</td><td>1.0 – 3.0 mm</td><td>Washdown control boxes, BBQ access doors, industrial drip pans</td></tr>
+          <tr><td><strong>SUS316L Stainless Steel</strong></td><td>Extreme (marine/chemical)</td><td>1.5 – 3.0 mm</td><td>Coastal NEMA 4X waterproof enclosures, offshore equipment</td></tr>
+        </tbody>
+      </table>
+    </div>
+
+    <h2>2. Core DFM Rules for ±0.1 mm CNC Fabrication</h2>
+    <ul>
+      <li><strong>Minimum Hole Size:</strong> Keep laser-cut hole diameters at least equal to sheet thickness (1.0&times;T) for reliable dimensional accuracy.</li>
+      <li><strong>Hole-to-Bend Clearance:</strong> Keep slots and cutouts at least 2.5&times;T + inside bend radius away from bend lines to avoid deformation.</li>
+      <li><strong>Outdoor Sealing:</strong> Combine a sloped rain top, folded drip channel, and continuous EPDM perimeter door gasket for outdoor cabinets.</li>
+      <li><strong>EMI Grounding Masking:</strong> Clearly call out bare-metal grounding bosses and contact edges on your 2D PDF drawing prior to UV powder coating.</li>
+    </ul>
+
+    <h2>3. CAD &amp; RFQ Checklist</h2>
+    <ol>
+      <li>3D solid model in <strong>STEP (.stp/.step)</strong> or <strong>IGES</strong> format.</li>
+      <li>2D <strong>DXF/DWG</strong> flat pattern plus a dimensioned <strong>PDF</strong> noting PEM studs, tapped threads, weld finish, and ±0.1 mm critical features.</li>
+      <li>Material grade, sheet thickness, RAL coating spec, and estimated batch volume.</li>
+    </ol>
+
+    <div class="ref-box">
+      <strong>Manufacturing Reference:</strong>
+      <p style="margin:6px 0 4px;">Compiled for mechanical engineers sourcing custom build-to-print sheet metal enclosures from <a href="https://hujianhua.shop/" target="_blank" rel="noopener">Ningbo Shitu Machinery</a> (Ningbo, China).</p>
+      <ul>
+        <li><a href="https://hujianhua.shop/ess-cabinets" target="_blank" rel="noopener">Custom ESS Battery Cabinet Fabrication Specs</a></li>
+        <li><a href="https://hujianhua.shop/ev-charger-enclosures" target="_blank" rel="noopener">Outdoor EV Charger Pedestal Enclosure Guide</a></li>
+        <li><a href="https://hujianhua.shop/nema-4x-stainless-enclosures" target="_blank" rel="noopener">Custom NEMA 4X Stainless Steel Enclosures</a></li>
+      </ul>
+    </div>
+  </main>
+</body>
+</html>
